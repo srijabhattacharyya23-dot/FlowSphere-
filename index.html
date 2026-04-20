@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowSphere | Smart Stadium Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Persistent Match Header -->
+        <header class="match-header glass-panel">
+            <div class="match-teams">
+                <span class="team">IND</span>
+                <span class="score">214/3 (18.4)</span>
+                <span class="team">AUS</span>
+            </div>
+            <div class="match-status" id="matchStatusText">Live - Match in Progress</div>
+        </header>
+
+        <!-- Smart Alerts Area -->
+        <div id="alertContainer" class="alert-container">
+            <!-- Alerts injected via JS -->
+        </div>
+
+        <main class="content-area">
+            <!-- Live Crowd Stadium Heatmap -->
+            <section class="stadium-map glass-panel">
+                <div class="section-header">
+                    <h2>Live Stadium Pulse</h2>
+                    <button id="toggleDashboard" class="btn-icon"><i class="fas fa-satellite-dish"></i></button>
+                </div>
+                
+                <div class="map-container">
+                    <div class="pitch"></div>
+                    <!-- Zones injected via JS -->
+                    <div id="zonesContainer"></div>
+                </div>
+                <div class="map-legend">
+                    <span><span class="dot smooth"></span> Smooth</span>
+                    <span><span class="dot busy"></span> Busy</span>
+                    <span><span class="dot overcrowded"></span> Overcrowded</span>
+                </div>
+            </section>
+
+            <!-- Predictions & Services -->
+            <section class="predictions-section">
+                <div class="section-header">
+                    <h2>Live Wait Times</h2>
+                </div>
+                <div class="cards-grid" id="waitTimesContainer">
+                    <!-- Cards injected via JS -->
+                </div>
+            </section>
+
+            <!-- Smart Navigation -->
+            <section class="smart-nav glass-panel">
+                <div class="section-header">
+                    <h2>Smart Route <i class="fas fa-location-arrow"></i></h2>
+                </div>
+                <div class="nav-content" id="smartNavContent">
+                    <i class="fas fa-route float-icon"></i>
+                    <div class="nav-text">
+                        <h3>Stay at your seat</h3>
+                        <p>Match is in a crucial phase. Lines are currently high.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Organizer Dashboard Toggle (Hidden by default) -->
+            <section id="organizerDashboard" class="organizer-dashboard glass-panel hidden">
+                <div class="section-header">
+                    <h2>Operations Center</h2>
+                    <span class="badge red">Live</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-value" id="globalCrowdStat">84%</span>
+                        <span class="stat-label">Total Capacity</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="bottlenecksStat">2</span>
+                        <span class="stat-label">Active Bottlenecks</span>
+                    </div>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="btn primary" id="openCountersBtn"><i class="fas fa-hamburger"></i> Open Counters</button>
+                    <button class="btn secondary" id="adjustExitsBtn"><i class="fas fa-door-open"></i> Adjust Exits</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Vite entry point -->
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
